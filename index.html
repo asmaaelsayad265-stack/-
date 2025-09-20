@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>أذكار المسلم - تصميم جميل</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --success: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --bg: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            --card: rgba(255, 255, 255, 0.95);
+            --card-hover: rgba(255, 255, 255, 0.98);
+            --text: #2d3748;
+            --text-light: #4a5568;
+            --muted: #718096;
+            --border: rgba(255, 255, 255, 0.2);
+            --shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 30px 60px rgba(0, 0, 0, 0.15);
+            --gold: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Sans Arabic', 'Amiri', 'Tahoma', 'Arial', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            min-height: 100vh;
+            direction: rtl;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.1) 0%, transparent 50%);
+            z-index: -1;
+            animation: backgroundFloat 20s ease-in-out infinite;
+        }
+
+        @keyframes backgroundFloat {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(1deg);
+            }
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--primary);
+            backdrop-filter: blur(20px);
+            color: white;
+            padding: 20px 24px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            border-bottom: 1px solid var(--border);
+        }
+
+        header small {
+            display: block;
+            font-weight: 400;
+            font-size: 0.85rem;
+            margin-top: 8px;
+            color: rgba(255, 255, 255, 0.9);
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.5s forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        main {
+            padding: 140px 20px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+            padding: 8px;
+            background: var(--card);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav button {
+            background: transparent;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 16px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            color: var(--text-light);
+            min-width: 140px;
+        }
+
+        .nav button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--primary);
+            border-radius: 16px;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: -1;
+        }
+
+        .nav button:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .nav button:hover::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .nav button.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav button.active::before {
+            display: none;
+        }
+
+        section.card {
+            background: var(--card);
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            padding: 32px;
+            margin-bottom: 24px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideInUp 0.6s ease-out forwards;
+        }
+
+        section.card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            background: var(--card-hover);
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            margin: 0 0 24px 0;
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: var(--gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .zekr {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-right: 6px solid transparent;
+            border-image: var(--accent) 1;
+            padding: 24px;
+            border-radius: 20px;
+            margin: 16px 0;
+            line-height: 2;
+            white-space: pre-wrap;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .zekr::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .zekr:hover {
+            transform: translateX(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+            border-right-color: #4facfe;
+        }
+
+        .zekr:hover::before {
+            transform: scaleX(1);
+        }
+
+        .zekr .meta {
+            color: var(--muted);
+            font-size: 0.85rem;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(113, 128, 150, 0.2);
+            font-style: italic;
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .countBtn {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            min-width: 60px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(67, 233, 123, 0.3);
+        }
+
+        .countBtn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s ease;
+        }
+
+        .countBtn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(67, 233, 123, 0.4);
+        }
+
+        .countBtn:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .countLabel {
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text);
+            flex-grow: 1;
+            text-align: center;
+        }
+
+        .doneMsg {
+            color: #16a34a;
+            font-weight: 700;
+            margin-top: 12px;
+            font-size: 1.1rem;
+            text-align: center;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.3s ease;
+        }
+
+        .doneMsg.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .fab {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fab:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.5);
+        }
+
+        .decorative-element {
+            position: absolute;
+            opacity: 0.1;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .decorative-element.star {
+            color: #ffd700;
+            font-size: 20px;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        .decorative-element.crescent {
+            color: #4facfe;
+            font-size: 30px;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 0.1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.3;
+                transform: scale(1.2);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 160px 16px 80px;
+            }
+
+            header {
+                padding: 16px 20px;
+                font-size: 1rem;
+            }
+
+            header small {
+                font-size: 0.8rem;
+            }
+
+            .nav {
+                gap: 8px;
+                padding: 6px;
+            }
+
+            .nav button {
+                padding: 12px 16px;
+                font-size: 0.85rem;
+                min-width: 120px;
+            }
+
+            section.card {
+                padding: 20px;
+                border-radius: 16px;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .zekr {
+                padding: 16px;
+                margin: 12px 0;
+            }
+
+            .controls {
+                flex-direction: column;
+                gap: 12px;
+                padding: 12px;
+            }
+
+            .countLabel {
+                order: -1;
+            }
+
+            .fab {
+                bottom: 20px;
+                left: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .nav button {
+                min-width: auto;
+                text-align: center;
+            }
+
+            .zekr {
+                font-size: 0.95rem;
+            }
+        }
+
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+            font-size: 1.2rem;
+            color: var(--muted);
+        }
+
+        .loading::after {
+            content: '';
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(102, 126, 234, 0.2);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 16px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .toast {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 1001;
+            font-weight: 500;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Decorative Elements -->
+    <div class="decorative-element star" style="top: 15%; left: 10%;">✨</div>
+    <div class="decorative-element star" style="top: 25%; right: 15%;">⭐</div>
+    <div class="decorative-element crescent" style="top: 35%; left: 5%;">🌙</div>
+    <div class="decorative-element star" style="bottom: 30%; right: 10%;">✨</div>
+    <div class="decorative-element star" style="bottom: 20%; left: 15%;">⭐</div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">تم بفضل الله! 🎉</div>
+
+    <header>
+        🌟 أذكار المسلم - تصميم جميل 🌟
+        <small>تطبيق شامل لأذكار الصباح والمساء والنوم مع عداد تفاعلي</small>
+    </header>
+
+    <main>
+        <div class="nav" role="tablist" aria-label="أقسام الأذكار">
+            <button id="btn-sabah" class="active" onclick="showSection('sabah')">
+                🌅 أذكار الصباح
+            </button>
+            <button id="btn-masa" onclick="showSection('masa')">
+                🌙 أذكار المساء
+            </button>
+            <button id="btn-noom" onclick="showSection('noom')">
+                🛏️ أذكار النوم
+            </button>
+        </div>
+
+        <section id="sabah" class="card" aria-labelledby="btn-sabah">
+            <div class="loading">جاري تحميل الأذكار...</div>
+        </section>
+
+        <section id="masa" class="card" style="display:none" aria-labelledby="btn-masa">
+            <div class="loading">جاري تحميل الأذكار...</div>
+        </section>
+
+        <section id="noom" class="card" style="display:none" aria-labelledby="btn-noom">
+            <div class="loading">جاري تحميل الأذكار...</div>
+        </section>
+    </main>
+
+    <!-- Floating Action Button -->
+    <button class="fab" onclick="resetAll()" title="إعادة تعيين جميع العدادات">🔄</button>
+
+    <script>
+        // Enhanced Data with better structure
+        const adhkar = {
+            sabah: [{
+                text: `بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيم
+اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ
+
+[آية الكرسى - سورة البقرة: 255]
+
+من قالها حين يصبح أجره من الجن حتى يمسى، ومن قالها حين يمسى أجره من الجن حتى يصبح.`,
+                count: 1,
+                reference: "آية الكرسي - البقرة: 255"
+            }, {
+                text: `بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيم
+قُلْ هُوَ اللَّهُ أَحَدٌ
+اللَّهُ الصَّمَدُ
+لَمْ يَلِدْ وَلَمْ يُولَدْ
+وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ
+
+[سورة الإخلاص]
+
+من قالها حين يصبح وحين يمسى كفته من كل شيء.`,
+                count: 3,
+                reference: "سورة الإخلاص"
+            }, {
+                text: `بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيم
+قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ
+مِن شَرِّ مَا خَلَقَ
+وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ
+وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ
+وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ
+
+[سورة الفلق]
+
+من قالها حين يصبح وحين يمسى كفته من كل شيء.`,
+                count: 3,
+                reference: "سورة الفلق"
+            }, {
+                text: `بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيم
+قُلْ أَعُوذُ بِرَبِّ النَّاسِ
+مَلِكِ النَّاسِ
+إِلَٰهِ النَّاسِ
+مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ
+الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ
+مِنَ الْجِنَّةِ وَالنَّاسِ
+
+[سورة الناس]
+
+من قالها حين يصبح وحين يمسى كفته من كل شيء.`,
+                count: 3,
+                reference: "سورة الناس"
+            }, {
+                text: `أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.
+
+(رواه مسلم)`,
+                count: 1,
+                reference: "رواه مسلم"
+            }, {
+                text: `اللّهُمَّ أَنْتَ رَبِّي لا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ.
+
+(رواه البخاري)
+
+من قالها موقناً بها حين يمسى ومات من ليلته دخل الجنة وكذلك حين يصبح.`,
+                count: 1,
+                reference: "رواه البخاري"
+            }, {
+                text: `اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ.
+
+(رواه أبو داود)
+
+من قالها أعتقه الله من النار.`,
+                count: 4,
+                reference: "رواه أبو داود"
+            }, {
+                text: `اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ، فَمِنْكَ وَحْدَكَ لا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.
+
+(رواه أبو داود)
+
+من قالها حين يصبح أدى شكر يومه.`,
+                count: 1,
+                reference: "رواه أبو داود"
+            }, {
+                text: `حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ.
+
+(رواه السني)
+
+من قالها كفاه الله ما أهمه من أمر الدنيا والأخرة.`,
+                count: 7,
+                reference: "رواه السني"
+            }, {
+                text: `بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ.
+
+(رواه ابن ماجة)
+
+لم يضره من الله شيء.`,
+                count: 3,
+                reference: "رواه ابن ماجة"
+            }, {
+                text: `اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ.
+
+(رواه الترمذي)`,
+                count: 1,
+                reference: "رواه الترمذي"
+            }, {
+                text: `أَصْبَحْنَا عَلَى فِطْرَةِ الإِسْلَامِ، وَعَلَى كَلِمَةِ الإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَلَمْ يَكُن مِنَ الْمُشْرِكِينَ.
+
+(رواه أحمد)`,
+                count: 1,
+                reference: "رواه أحمد"
+            }, {
+                text: `سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ.
+
+(رواه مسلم)`,
+                count: 3,
+                reference: "رواه مسلم"
+            }, {
+                text: `اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ.
+
+(رواه أحمد)`,
+                count: 3,
+                reference: "رواه أحمد"
+            }, {
+                text: `اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ.`,
+                count: 3,
+                reference: "أذكار الصباح"
+            }, {
+                text: `اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي وَعَنْ يَمِينِي وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي.
+
+(رواه أبو داود)`,
+                count: 1,
+                reference: "رواه أبو داود"
+            }, {
+                text: `يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ.
+
+(رواه الترمذي)`,
+                count: 3,
+                reference: "رواه الترمذي"
+            }, {
+                text: `أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذَا الْيَوْمِ، فَتْحَهُ وَنَصْرَهُ وَنُورَهُ وَبَرَكَتَهُ، وَهُدَاهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ.
+
+(رواه أبو داود)`,
+                count: 1,
+                reference: "رواه أبو داود"
+            }, {
+                text: `اللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِي سُوءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ.`,
+                count: 1,
+                reference: "أذكار الصباح"
+            }],
+            masa: [{
+                text: `بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيم
+اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ
+
+[آية الكرسي - سورة البقرة: 255]
+
+من قالها حين يصبح أجره من الجن حتى يمسى، ومن قالها حين يمسى أجره من الجن حتى يصبح.`,
+                count: 1,
+                reference: "آية الكرسي - البقرة: 255"
+            }, {
+                text: `بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيم
+قُلْ هُوَ اللَّهُ أَحَدٌ
+اللَّهُ الصَّمَدُ
+لَمْ يَلِدْ وَلَمْ يُولَدْ
+وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ
+
+[سورة الإخلاص]
+
+من قالها حين يصبح وحين يمسى كفته من كل شيء.`,
+                count: 3,
+                reference: "سورة الإخلاص"
+            }, {
+                text: `بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيم
+قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ
+مِن شَرِّ مَا خَلَقَ
+وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ
+وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ
+وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ
+
+[سورة الفلق]
+
+من قالها حين يصبح وحين يمسى كفته من كل شيء.`,
+                count: 3,
+                reference: "سورة الفلق"
+            }, {
+                text: `بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيم
+قُلْ أَعُوذُ بِرَبِّ النَّاسِ
+مَلِكِ النَّاسِ
+إِلَٰهِ النَّاسِ
+مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ
+الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ
+مِنَ الْجِنَّةِ وَالنَّاسِ
+
+[سورة الناس]
+
+من قالها حين يصبح وحين يمسى كفته من كل شيء.`,
+                count: 3,
+                reference: "سورة الناس"
+            }, {
+                text: `أمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ. رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.
+
+(رواه مسلم)`,
+                count: 1,
+                reference: "رواه مسلم"
+            }, {
+                text: `اللَّهُمَّ إِنِّي أمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ.
+
+(رواه أبو داود)
+
+من قالها أعتقه الله من النار.`,
+                count: 4,
+                reference: "رواه أبو داود"
+            }, {
+                text: `اللَّهُمَّ مَا أمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ، فَمِنْكَ وَحْدَكَ لا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.
+
+(رواه أبو داود)
+
+من قالها حين يمسى أدى شكر ليلته.`,
+                count: 1,
+                reference: "رواه أبو داود"
+            }, {
+                text: `اللَّهُمَّ بِكَ أمْسَيْنَا وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ.
+
+(رواه الترمذي)`,
+                count: 1,
+                reference: "رواه الترمذي"
+            }, {
+                text: `اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوذُ بِكَ مِنَ الْبُخْلِ وَالْجُبْنِ، وَأَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ.
+
+(رواه أبو داود)`,
+                count: 1,
+                reference: "رواه أبو داود"
+            }, {
+                text: `سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.
+
+(رواه مسلم)`,
+                count: 100,
+                reference: "رواه مسلم"
+            }],
+            noom: [{
+                text: `بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا.
+
+(رواه البخاري)`,
+                count: 1,
+                reference: "رواه البخاري"
+            }, {
+                text: `اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ.
+
+(رواه أبو داود)`,
+                count: 1,
+                reference: "رواه أبو داود"
+            }, {
+                text: `بِاسْمِكَ رَبِّ وَضَعْتُ جَنْبِي وَبِكَ أَرْفَعُهُ، فَإِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ.
+
+(رواه البخاري)`,
+                count: 1,
+                reference: "رواه البخاري"
+            }, {
+                text: `الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا، وَكَفَانَا وَآوَانَا، فَكَمْ مِمَّنْ لَا كَافِيَ لَهُ وَلَا مُؤْوِيَ.
+
+(رواه مسلم)`,
+                count: 1,
+                reference: "رواه مسلم"
+            }, {
+                text: `اللَّهُمَّ أَسْلَمْتُ وَجْهِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لَا مَلْجَأَ وَلَا مَنْجَا مِنْكَ إِلَّا إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ.
+
+(رواه البخاري)`,
+                count: 1,
+                reference: "رواه البخاري"
+            }]
+        };
+
+        // State to store current counts
+        let state = {};
+        let activeSection = 'sabah';
+        const sections = ['sabah', 'masa', 'noom'];
+
+        // --- Core Functions ---
+
+        /**
+         * Renders the adhkar for the current active section.
+         * It clears the old content and creates new cards with counters.
+         */
+        function renderAdhkar() {
+            const container = document.getElementById(activeSection);
+            if (!container) return;
+
+            // Show a loading message while we render
+            container.innerHTML = `<div class="loading">جاري تحميل الأذكار...</div>`;
+
+            // Reset the state for the current section if not loaded
+            if (!state[activeSection]) {
+                state[activeSection] = adhkar[activeSection].map(z => ({
+                    currentCount: z.count,
+                    isDone: false
+                }));
+            }
+
+            // A small delay to show the loading effect
+            setTimeout(() => {
+                let html = '';
+                adhkar[activeSection].forEach((zekr, index) => {
+                    const zekrState = state[activeSection][index];
+                    const isDoneClass = zekrState.isDone ? 'done' : '';
+                    html += `
+                        <div class="zekr ${isDoneClass}" data-index="${index}">
+                            <p>${zekr.text}</p>
+                            <p class="meta">عدد التكرار: ${zekr.count} - ${zekr.reference}</p>
+                            <div class="controls">
+                                <span class="countLabel">${zekrState.currentCount}</span>
+                                <button class="countBtn" onclick="handleCountClick(event, '${activeSection}', ${index})">
+                                    ✓
+                                </button>
+                            </div>
+                            <div class="doneMsg ${isDoneClass ? 'show' : ''}">
+                                تم بحمد الله!
+                            </div>
+                        </div>
+                    `;
+                });
+                container.innerHTML = html;
+                // Add event listeners for the count buttons
+                document.querySelectorAll(`#${activeSection} .countBtn`).forEach(button => {
+                    button.addEventListener('click', handleCountClick);
+                });
+                // Check if all adhkar are done
+                checkAllDone();
+            }, 300);
+        }
+
+        /**
+         * Handles the click on a count button.
+         * @param {Event} event The click event.
+         * @param {string} section The section key.
+         * @param {number} index The index of the dhikr.
+         */
+        function handleCountClick(event) {
+            const zekrElement = event.target.closest('.zekr');
+            if (!zekrElement) return;
+
+            const index = zekrElement.dataset.index;
+            const zekrState = state[activeSection][index];
+
+            // If already done, do nothing
+            if (zekrState.isDone) return;
+
+            // Decrement the count
+            zekrState.currentCount--;
+
+            // Update the UI
+            const countLabel = zekrElement.querySelector('.countLabel');
+            countLabel.textContent = zekrState.currentCount;
+
+            // Check if count is zero
+            if (zekrState.currentCount <= 0) {
+                zekrState.currentCount = 0; // Ensure it doesn't go negative
+                zekrState.isDone = true;
+                zekrElement.classList.add('done');
+                zekrElement.querySelector('.doneMsg').classList.add('show');
+                showToast();
+                checkAllDone();
+            }
+
+            // Save the state to localStorage
+            saveState();
+        }
+
+        /**
+         * Checks if all adhkar in the current section are done.
+         * Shows a completion toast if so.
+         */
+        function checkAllDone() {
+            const allDone = state[activeSection].every(z => z.isDone);
+            if (allDone) {
+                showToast('أتممت هذا القسم، تقبل الله!');
+            }
+        }
+
+        /**
+         * Switches between sections and updates the UI.
+         * @param {string} section The section to show ('sabah', 'masa', 'noom').
+         */
+        function showSection(section) {
+            // Hide all sections
+            sections.forEach(s => {
+                document.getElementById(s).style.display = 'none';
+                document.getElementById(`btn-${s}`).classList.remove('active');
+            });
+
+            // Show the selected section and activate its button
+            document.getElementById(section).style.display = 'block';
+            document.getElementById(`btn-${section}`).classList.add('active');
+            activeSection = section;
+
+            // Render the adhkar for the new section
+            renderAdhkar();
+        }
+
+        /**
+         * Resets all counters for all sections.
+         */
+        function resetAll() {
+            localStorage.removeItem('adhkarState');
+            state = {};
+            showSection(activeSection);
+            showToast('تم إعادة تعيين جميع الأذكار!');
+        }
+
+        /**
+         * Saves the current state to localStorage.
+         * This ensures progress is kept across sessions.
+         * NOTE: For a multi-user app, you would use a database like Firestore here.
+         * The provided security rules would require storing data at
+         * /artifacts/{appId}/users/{userId}/adhkarState
+         * and a full auth setup. For this single-file app, localStorage is the right approach.
+         */
+        function saveState() {
+            localStorage.setItem('adhkarState', JSON.stringify(state));
+        }
+
+        /**
+         * Loads the state from localStorage on page load.
+         */
+        function loadState() {
+            const savedState = localStorage.getItem('adhkarState');
+            if (savedState) {
+                state = JSON.parse(savedState);
+            }
+        }
+
+        /**
+         * Shows a temporary toast notification.
+         * @param {string} message The message to display.
+         */
+        function showToast(message = 'تم بفضل الله! 🎉') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // --- Initial App Setup ---
+        window.onload = () => {
+            loadState();
+            showSection(activeSection);
+        };
+    </script>
+</body>
+
+</html>

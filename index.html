@@ -8,7 +8,64 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
-    <style>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Decorative Elements -->
+    <div class="decorative-element star" style="top: 15%; left: 10%;">✨</div>
+    <div class="decorative-element star" style="top: 25%; right: 15%;">⭐</div>
+    <div class="decorative-element crescent" style="top: 35%; left: 5%;">🌙</div>
+    <div class="decorative-element star" style="bottom: 30%; right: 10%;">✨</div>
+    <div class="decorative-element star" style="bottom: 20%; left: 15%;">⭐</div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="alert" aria-live="polite">تم بفضل الله! 🎉</div>
+
+    <header>
+        🌟 أذكار المسلم - تصميم جميل 🌟
+        <small>تطبيق شامل لأذكار الصباح والمساء والنوم مع عداد تفاعلي</small>
+    </header>
+
+    <main>
+        <nav class="nav" role="tablist" aria-label="أقسام الأذكار">
+            <button id="btn-sabah" class="active" onclick="app.showSection('sabah')" aria-selected="true" aria-controls="sabah">
+                🌅 أذكار الصباح
+            </button>
+            <button id="btn-masa" onclick="app.showSection('masa')" aria-selected="false" aria-controls="masa">
+                🌙 أذكار المساء
+            </button>
+            <button id="btn-noom" onclick="app.showSection('noom')" aria-selected="false" aria-controls="noom">
+                🛏️ أذكار النوم
+            </button>
+        </nav>
+
+        <section id="sabah" class="card" aria-labelledby="btn-sabah">
+            <h2 id="sabah-title">🌅 أذكار الصباح</h2>
+            <div class="loading">جاري تحميل الأذكار...</div>
+        </section>
+
+        <section id="masa" class="card" style="display:none" aria-labelledby="btn-masa">
+            <h2 id="masa-title">🌙 أذكار المساء</h2>
+            <div class="loading">جاري تحميل الأذكار...</div>
+        </section>
+
+        <section id="noom" class="card" style="display:none" aria-labelledby="btn-noom">
+            <h2 id="noom-title">🛏️ أذكار النوم</h2>
+            <div class="loading">جاري تحميل الأذكار...</div>
+        </section>
+    </main>
+
+    <!-- Floating Action Button -->
+    <button class="fab" onclick="app.resetAll()" title="إعادة تعيين جميع العدادات" aria-label="إعادة تعيين جميع العدادات">
+        🔄
+    </button>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
         :root {
             --primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             --secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
